@@ -1,0 +1,48 @@
+version: "3.8"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: voice-rag-assistant
+    ports:
+      - "8000:8000"
+    volumes:
+      # Монтируем директорию с данными для персистентности
+      - ./data:/app/data
+      # Опционально: монтируем код для live reload в dev режиме
+      # - ./app:/app/app
+    environment:
+      # LLM Configuration (DeepSeek)
+      - LLM_BASE_URL=${LLM_BASE_URL}
+      - LLM_API_KEY=${LLM_API_KEY}
+      - LLM_MODEL=${LLM_MODEL:-deepseek-chat}
+
+      # OpenAI Configuration (fallback)
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-3.5-turbo}
+
+      # Langfuse (optional)
+      - LANGFUSE_PUBLIC_KEY=${LANGFUSE_PUBLIC_KEY}
+      - LANGFUSE_SECRET_KEY=${LANGFUSE_SECRET_KEY}
+      - LANGFUSE_HOST=${LANGFUSE_HOST:-https://cloud.langfuse.com}
+
+      # Paths
+      - DOCS_PATH=./data/docs
+      - INDEX_PATH=./data/index
+      - AUDIO_PATH=./data/audio
+
+      # RAG Parameters
+      - CHUNK_SIZE=${CHUNK_SIZE:-1000}
+      - CHUNK_OVERLAP=${CHUNK_OVERLAP:-100}
+      - DEFAULT_TOP_K=${DEFAULT_TOP_K:-4}
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s

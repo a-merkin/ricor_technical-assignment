@@ -1,0 +1,29 @@
+# FastAPI и веб-сервер
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+
+# RAG и векторное хранилище
+langchain==0.1.4
+langchain-community==0.0.16
+faiss-cpu==1.7.4
+sentence-transformers==2.3.1
+
+# LLM клиент
+openai>=1.30.0
+
+# Voice обработка
+av>=13.0.0  # PyAV 13+ совместим с FFmpeg 6.x/7.x
+faster-whisper>=1.0.0
+gTTS==2.5.0
+
+# Observability
+langfuse==2.20.0
+
+# Утилиты
+python-dotenv==1.0.0
+pydantic-settings==2.1.0
+pydantic==2.5.3
+
+# Дополнительные зависимости
+numpy==1.26.3
